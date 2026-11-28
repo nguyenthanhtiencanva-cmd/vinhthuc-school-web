@@ -183,6 +183,7 @@ export default function NewsAndEvents() {
             {RECENT_NEWS.filter((item) => item.id !== FEATURED_NEWS.id).slice(0, 5).map((item) => {
               const isSvg = item.image.endsWith(".svg");
               const hasDetailPage =
+                item.slug.startsWith("tap-huan") ||
                 item.slug.startsWith("thu-cam-on") ||
                 item.slug.startsWith("doi-bong") ||
                 item.slug.startsWith("tiet-hoc") ||

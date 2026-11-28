@@ -44,19 +44,28 @@ export const QUICK_CARDS: QuickCardItem[] = [
 ];
 
 export const FEATURED_NEWS: NewsItem = {
-  id: "news-thu-cam-on-agribank-2026",
+  id: "news-tap-huan-tieng-anh-2026",
   title:
-    "Thư cảm ơn Ngân hàng Agribank – Chi nhánh Đông Quảng Ninh trao tặng 02 chiếc Tivi 75 inch cho Trường TH & THCS Vĩnh Thực nhân dịp 20/11",
-  category: "TRI ÂN & ĐỒNG HÀNH 20/11",
-  date: "20/11/2026",
+    "Trường TH & THCS Vĩnh Thực tổ chức tập huấn \"Hướng dẫn ứng dụng Tiếng Anh trong lớp học\" dành cho giáo viên các môn học",
+  category: "CHUYÊN MÔN & ĐỔI MỚI",
+  date: "27/11/2026",
   summary:
-    "Nhân dịp kỷ niệm Ngày Nhà giáo Việt Nam 20/11, Trường TH & THCS Vĩnh Thực trân trọng gửi Thư cảm ơn số 48/TH&THCS tới Ngân hàng Agribank – Chi nhánh Đông Quảng Ninh đã quan tâm, sẻ chia và trao tặng 02 chiếc Tivi 75 inch phục vụ công tác dạy và học nơi xã đảo.",
-  image: "/images/thu-cam-on-agribank-2026/thu-cam-on-agribank-dong-quang-ninh-banner.jpg",
-  slug: "thu-cam-on-ngan-hang-agribank-dong-quang-ninh-tang-02-tivi-75-inch-2026",
+    "Ngày 27/11/2026, nhóm Tiếng Anh (cô giáo Đinh Thị Mỳ – Nhóm trưởng) đã chuẩn bị nội dung và trực tiếp tập huấn 5 nhóm tình huống giao tiếp Tiếng Anh trong lớp học dành cho toàn thể giáo viên các môn học.",
+  image: "/images/tap-huan-tieng-anh-2026/khai-mac-tap-huan-ung-dung-tieng-anh.jpg",
+  slug: "tap-huan-huong-dan-ung-dung-tieng-anh-trong-lop-hoc-2026",
   featured: true,
 };
 
 export const RECENT_NEWS: NewsItem[] = [
+  {
+    id: "news-tap-huan-tieng-anh-2026",
+    title:
+      "Trường TH & THCS Vĩnh Thực tổ chức tập huấn \"Hướng dẫn ứng dụng Tiếng Anh trong lớp học\" dành cho giáo viên các môn học",
+    category: "CHUYÊN MÔN & ĐỔI MỚI",
+    date: "27/11/2026",
+    image: "/images/tap-huan-tieng-anh-2026/khai-mac-tap-huan-ung-dung-tieng-anh.jpg",
+    slug: "tap-huan-huong-dan-ung-dung-tieng-anh-trong-lop-hoc-2026",
+  },
   {
     id: "news-thu-cam-on-agribank-2026",
     title:
