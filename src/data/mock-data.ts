@@ -44,19 +44,28 @@ export const QUICK_CARDS: QuickCardItem[] = [
 ];
 
 export const FEATURED_NEWS: NewsItem = {
-  id: "news-tap-huan-tieng-anh-2026",
+  id: "news-tong-ket-20-11-2026",
   title:
-    "Trường TH & THCS Vĩnh Thực tổ chức tập huấn \"Hướng dẫn ứng dụng Tiếng Anh trong lớp học\" dành cho giáo viên các môn học",
-  category: "CHUYÊN MÔN & ĐỔI MỚI",
-  date: "27/11/2026",
+    "Tổng kết chuỗi hoạt động thi đua chào mừng kỷ niệm 44 năm Ngày Nhà giáo Việt Nam 20/11 (1982 – 2026)",
+  category: "TỔNG KẾT THI ĐUA 20/11",
+  date: "30/11/2026",
   summary:
-    "Ngày 27/11/2026, nhóm Tiếng Anh (cô giáo Đinh Thị Mỳ – Nhóm trưởng) đã chuẩn bị nội dung và trực tiếp tập huấn 5 nhóm tình huống giao tiếp Tiếng Anh trong lớp học dành cho toàn thể giáo viên các môn học.",
-  image: "/images/tap-huan-tieng-anh-2026/khai-mac-tap-huan-ung-dung-tieng-anh.jpg",
-  slug: "tap-huan-huong-dan-ung-dung-tieng-anh-trong-lop-hoc-2026",
+    "Sáng ngày 30/11/2026, Trường TH & THCS Vĩnh Thực tổ chức tổng kết và trao thưởng đợt thi đua chào mừng 20/11 tại cả 03 điểm trường với 29 tập thể lớp tham gia Hoa điểm tốt, Sáng tạo STEM, vẽ tranh \"Em vẽ thành phố Quảng Ninh\" và trải nghiệm di tích lịch sử.",
+  image: "/images/tong-ket-20-11-2026/01-trao-thuong-phan-hieu-vinh-trung-bia.jpg",
+  slug: "tong-ket-hoat-dong-chao-mung-ngay-nha-giao-viet-nam-20-11-2026",
   featured: true,
 };
 
 export const RECENT_NEWS: NewsItem[] = [
+  {
+    id: "news-tong-ket-20-11-2026",
+    title:
+      "Tổng kết chuỗi hoạt động thi đua chào mừng kỷ niệm 44 năm Ngày Nhà giáo Việt Nam 20/11 (1982 – 2026)",
+    category: "TỔNG KẾT THI ĐUA 20/11",
+    date: "30/11/2026",
+    image: "/images/tong-ket-20-11-2026/01-trao-thuong-phan-hieu-vinh-trung-bia.jpg",
+    slug: "tong-ket-hoat-dong-chao-mung-ngay-nha-giao-viet-nam-20-11-2026",
+  },
   {
     id: "news-tap-huan-tieng-anh-2026",
     title:

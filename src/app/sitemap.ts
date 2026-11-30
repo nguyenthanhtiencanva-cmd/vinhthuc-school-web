@@ -12,6 +12,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1.0,
     },
     {
+      url: `${baseUrl}/tin-tuc/tong-ket-hoat-dong-chao-mung-ngay-nha-giao-viet-nam-20-11-2026`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.95,
+    },
+    {
       url: `${baseUrl}/tin-tuc/tap-huan-huong-dan-ung-dung-tieng-anh-trong-lop-hoc-2026`,
       lastModified: now,
       changeFrequency: "weekly",
