@@ -44,19 +44,28 @@ export const QUICK_CARDS: QuickCardItem[] = [
 ];
 
 export const FEATURED_NEWS: NewsItem = {
-  id: "news-tong-ket-20-11-2026",
+  id: "news-gap-mat-doi-tuyen-hsg-2026",
   title:
-    "Tổng kết chuỗi hoạt động thi đua chào mừng kỷ niệm 44 năm Ngày Nhà giáo Việt Nam 20/11 (1982 – 2026)",
-  category: "TỔNG KẾT THI ĐUA 20/11",
-  date: "30/11/2026",
+    "Trường TH & THCS Vĩnh Thực gặp mặt động viên đội tuyển học sinh giỏi cấp Thành phố năm học 2026–2027",
+  category: "CHUYÊN MÔN & HỌC SINH GIỎI",
+  date: "08/12/2026",
   summary:
-    "Sáng ngày 30/11/2026, Trường TH & THCS Vĩnh Thực tổ chức tổng kết và trao thưởng đợt thi đua chào mừng 20/11 tại cả 03 điểm trường với 29 tập thể lớp tham gia Hoa điểm tốt, Sáng tạo STEM, vẽ tranh \"Em vẽ thành phố Quảng Ninh\" và trải nghiệm di tích lịch sử.",
-  image: "/images/tong-ket-20-11-2026/01-trao-thuong-phan-hieu-vinh-trung-bia.jpg",
-  slug: "tong-ket-hoat-dong-chao-mung-ngay-nha-giao-viet-nam-20-11-2026",
+    "Chiều ngày 08/12/2026, Ban Giám hiệu nhà trường (thầy Hiệu trưởng Khổng Duy Phong, thầy Phó Hiệu trưởng Đinh Công Thép), các thầy cô giáo trực tiếp ôn luyện, quý phụ huynh và học sinh đội tuyển HSG cấp Thành phố đã gặp mặt động viên và thống nhất chương trình bồi dưỡng năm học 2026–2027.",
+  image: "/images/gap-mat-doi-tuyen-hsg-2026/01-doi-tuyen-hsg-cap-thanh-pho-quyet-tam-bia.jpg",
+  slug: "gap-mat-dong-vien-doi-tuyen-hoc-sinh-gioi-cap-thanh-pho-2026-2027",
   featured: true,
 };
 
 export const RECENT_NEWS: NewsItem[] = [
+  {
+    id: "news-gap-mat-doi-tuyen-hsg-2026",
+    title:
+      "Trường TH & THCS Vĩnh Thực gặp mặt động viên đội tuyển học sinh giỏi cấp Thành phố năm học 2026–2027",
+    category: "CHUYÊN MÔN & HỌC SINH GIỎI",
+    date: "08/12/2026",
+    image: "/images/gap-mat-doi-tuyen-hsg-2026/01-doi-tuyen-hsg-cap-thanh-pho-quyet-tam-bia.jpg",
+    slug: "gap-mat-dong-vien-doi-tuyen-hoc-sinh-gioi-cap-thanh-pho-2026-2027",
+  },
   {
     id: "news-tong-ket-20-11-2026",
     title:

@@ -137,7 +137,11 @@ export default function NewsAndEvents() {
                 alt={FEATURED_NEWS.title}
                 fill
                 sizes="(max-width: 1024px) 100vw, 800px"
-                className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                className={`object-cover ${
+                  FEATURED_NEWS.slug.startsWith("gap-mat")
+                    ? "object-[center_72%]"
+                    : "object-center"
+                } group-hover:scale-105 transition-transform duration-500`}
               />
               <div className="absolute top-3 left-3 flex items-center gap-2">
                 <span className="bg-sky-700/90 backdrop-blur-md text-white text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-sm">
@@ -183,6 +187,7 @@ export default function NewsAndEvents() {
             {RECENT_NEWS.filter((item) => item.id !== FEATURED_NEWS.id).slice(0, 5).map((item) => {
               const isSvg = item.image.endsWith(".svg");
               const hasDetailPage =
+                item.slug.startsWith("gap-mat") ||
                 item.slug.startsWith("tap-huan") ||
                 item.slug.startsWith("thu-cam-on") ||
                 item.slug.startsWith("doi-bong") ||
