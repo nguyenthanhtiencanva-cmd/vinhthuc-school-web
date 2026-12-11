@@ -138,7 +138,9 @@ export default function NewsAndEvents() {
                 fill
                 sizes="(max-width: 1024px) 100vw, 800px"
                 className={`object-cover ${
-                  FEATURED_NEWS.slug.startsWith("gap-mat")
+                  FEATURED_NEWS.slug.startsWith("phoi-hop")
+                    ? "object-[center_58%]"
+                    : FEATURED_NEWS.slug.startsWith("gap-mat")
                     ? "object-[center_72%]"
                     : "object-center"
                 } group-hover:scale-105 transition-transform duration-500`}
@@ -187,6 +189,7 @@ export default function NewsAndEvents() {
             {RECENT_NEWS.filter((item) => item.id !== FEATURED_NEWS.id).slice(0, 5).map((item) => {
               const isSvg = item.image.endsWith(".svg");
               const hasDetailPage =
+                item.slug.startsWith("phoi-hop") ||
                 item.slug.startsWith("gap-mat") ||
                 item.slug.startsWith("tap-huan") ||
                 item.slug.startsWith("thu-cam-on") ||

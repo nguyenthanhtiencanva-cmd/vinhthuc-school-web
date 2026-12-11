@@ -12,6 +12,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1.0,
     },
     {
+      url: `${baseUrl}/tin-tuc/phoi-hop-don-bien-phong-cua-khau-cang-van-gia-tong-ve-sinh-cham-soc-cay-xanh-2026`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.95,
+    },
+    {
       url: `${baseUrl}/tin-tuc/gap-mat-dong-vien-doi-tuyen-hoc-sinh-gioi-cap-thanh-pho-2026-2027`,
       lastModified: now,
       changeFrequency: "weekly",

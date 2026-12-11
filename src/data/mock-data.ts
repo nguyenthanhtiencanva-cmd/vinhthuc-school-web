@@ -44,19 +44,30 @@ export const QUICK_CARDS: QuickCardItem[] = [
 ];
 
 export const FEATURED_NEWS: NewsItem = {
-  id: "news-gap-mat-doi-tuyen-hsg-2026",
+  id: "news-ve-sinh-moi-truong-bien-phong-2026",
   title:
-    "Trường TH & THCS Vĩnh Thực gặp mặt động viên đội tuyển học sinh giỏi cấp Thành phố năm học 2026–2027",
-  category: "CHUYÊN MÔN & HỌC SINH GIỎI",
-  date: "08/12/2026",
+    "Ấm tình quân – dân nơi xã đảo: Trường TH & THCS Vĩnh Thực phối hợp Đồn Biên phòng Cửa khẩu cảng Vạn Gia tổng vệ sinh, chăm sóc bồn hoa, cây cảnh",
+  category: "ĐOÀN KẾT QUÂN – DÂN & MÔI TRƯỜNG",
+  date: "11/12/2026",
   summary:
-    "Chiều ngày 08/12/2026, Ban Giám hiệu nhà trường (thầy Hiệu trưởng Khổng Duy Phong, thầy Phó Hiệu trưởng Đinh Công Thép), các thầy cô giáo trực tiếp ôn luyện, quý phụ huynh và học sinh đội tuyển HSG cấp Thành phố đã gặp mặt động viên và thống nhất chương trình bồi dưỡng năm học 2026–2027.",
-  image: "/images/gap-mat-doi-tuyen-hsg-2026/01-doi-tuyen-hsg-cap-thanh-pho-quyet-tam-bia.jpg",
-  slug: "gap-mat-dong-vien-doi-tuyen-hoc-sinh-gioi-cap-thanh-pho-2026-2027",
+    "Chiều ngày 11/12/2026, thực hiện Kế hoạch phối hợp số 48/KHPH-TH&THCS và chương trình hành quân dã ngoại làm công tác dân vận, Ban Giám hiệu, thầy cô giáo, học sinh lớp 7A1, 7A2 cùng cán bộ, chiến sĩ Đồn Biên phòng Cửa khẩu cảng Vạn Gia đã chung tay tổng vệ sinh, chăm sóc bồn hoa và chỉnh trang khuôn viên điểm trường chính xanh – sạch – đẹp.",
+  image:
+    "/images/ve-sinh-moi-truong-bien-phong-2026/01-luu-niem-quan-dan-ve-sinh-moi-truong-bia.jpg",
+  slug: "phoi-hop-don-bien-phong-cua-khau-cang-van-gia-tong-ve-sinh-cham-soc-cay-xanh-2026",
   featured: true,
 };
 
 export const RECENT_NEWS: NewsItem[] = [
+  {
+    id: "news-ve-sinh-moi-truong-bien-phong-2026",
+    title:
+      "Ấm tình quân – dân nơi xã đảo: Trường TH & THCS Vĩnh Thực phối hợp Đồn Biên phòng Cửa khẩu cảng Vạn Gia tổng vệ sinh, chăm sóc bồn hoa, cây cảnh",
+    category: "ĐOÀN KẾT QUÂN – DÂN & MÔI TRƯỜNG",
+    date: "11/12/2026",
+    image:
+      "/images/ve-sinh-moi-truong-bien-phong-2026/01-luu-niem-quan-dan-ve-sinh-moi-truong-bia.jpg",
+    slug: "phoi-hop-don-bien-phong-cua-khau-cang-van-gia-tong-ve-sinh-cham-soc-cay-xanh-2026",
+  },
   {
     id: "news-gap-mat-doi-tuyen-hsg-2026",
     title:
