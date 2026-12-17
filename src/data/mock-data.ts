@@ -1,4 +1,5 @@
 import { NewsItem, EventItem, QuickCardItem, StatItem, ActivityItem } from "@/types";
+import { hanhTrinh } from "./ve-dia-chi-do";
 
 export const QUICK_CARDS: QuickCardItem[] = [
   {
@@ -44,20 +45,12 @@ export const QUICK_CARDS: QuickCardItem[] = [
 ];
 
 export const FEATURED_NEWS: NewsItem = {
-  id: "news-ve-sinh-moi-truong-bien-phong-2026",
-  title:
-    "Ấm tình quân – dân nơi xã đảo: Trường TH & THCS Vĩnh Thực phối hợp Đồn Biên phòng Cửa khẩu cảng Vạn Gia tổng vệ sinh, chăm sóc bồn hoa, cây cảnh",
-  category: "ĐOÀN KẾT QUÂN – DÂN & MÔI TRƯỜNG",
-  date: "11/12/2026",
-  summary:
-    "Chiều ngày 11/12/2026, thực hiện Kế hoạch phối hợp số 48/KHPH-TH&THCS và chương trình hành quân dã ngoại làm công tác dân vận, Ban Giám hiệu, thầy cô giáo, học sinh lớp 7A1, 7A2 cùng cán bộ, chiến sĩ Đồn Biên phòng Cửa khẩu cảng Vạn Gia đã chung tay tổng vệ sinh, chăm sóc bồn hoa và chỉnh trang khuôn viên điểm trường chính xanh – sạch – đẹp.",
-  image:
-    "/images/ve-sinh-moi-truong-bien-phong-2026/01-luu-niem-quan-dan-ve-sinh-moi-truong-bia.jpg",
-  slug: "phoi-hop-don-bien-phong-cua-khau-cang-van-gia-tong-ve-sinh-cham-soc-cay-xanh-2026",
+  ...hanhTrinh,
   featured: true,
 };
 
 export const RECENT_NEWS: NewsItem[] = [
+  hanhTrinh,
   {
     id: "news-ve-sinh-moi-truong-bien-phong-2026",
     title:

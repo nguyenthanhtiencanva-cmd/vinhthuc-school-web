@@ -161,7 +161,7 @@ export default function NewsAndEvents() {
                   </span>
                 </div>
 
-                <h3 className="text-base sm:text-xl lg:text-2xl font-bold text-slate-900 group-hover:text-sky-700 transition-colors leading-snug line-clamp-2">
+                <h3 className="text-base sm:text-xl lg:text-2xl font-bold text-slate-900 group-hover:text-sky-700 transition-colors leading-snug line-clamp-2 text-balance">
                   <Link href={`/tin-tuc/${FEATURED_NEWS.slug}`}>
                     {FEATURED_NEWS.title}
                   </Link>
@@ -189,6 +189,7 @@ export default function NewsAndEvents() {
             {RECENT_NEWS.filter((item) => item.id !== FEATURED_NEWS.id).slice(0, 5).map((item) => {
               const isSvg = item.image.endsWith(".svg");
               const hasDetailPage =
+                item.slug.startsWith("hanh-trinh-ve-dia-chi-do") ||
                 item.slug.startsWith("phoi-hop") ||
                 item.slug.startsWith("gap-mat") ||
                 item.slug.startsWith("tap-huan") ||
