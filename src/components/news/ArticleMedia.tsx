@@ -13,10 +13,6 @@ import {
   Check,
   ChevronLeft,
   ChevronRight,
-  Download,
-  ExternalLink,
-  Eye,
-  FileText,
   Images,
   Link2,
   Maximize2,
@@ -24,13 +20,27 @@ import {
   Share2,
   X,
 } from "lucide-react";
-import { photos } from "./photos";
 
-const pdf =
-  "/documents/cong-van-806-ky-niem-80-nam-ngay-toan-quoc-khang-chien.pdf";
-const PhotoContext = createContext<(index: number) => void>(() => {});
+interface ArticlePhoto {
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+  caption: string;
+}
 
-function Modal({
+const PhotoContext = createContext<{
+  photos: ArticlePhoto[];
+  show: (index: number) => void;
+} | null>(null);
+
+function useGallery() {
+  const gallery = useContext(PhotoContext);
+  if (!gallery) throw new Error("Photo requires a Gallery");
+  return gallery;
+}
+
+export function Modal({
   title,
   onDismiss,
   children,
@@ -78,6 +88,7 @@ function Lightbox({
   select: (index: number) => void;
   close: () => void;
 }) {
+  const { photos } = useGallery();
   const photo = photos[index];
   const previous = () => select((index + photos.length - 1) % photos.length);
   const next = () => select((index + 1) % photos.length);
@@ -139,10 +150,16 @@ function Lightbox({
   );
 }
 
-export function Gallery({ children }: { children: ReactNode }) {
+export function Gallery({
+  photos,
+  children,
+}: {
+  photos: ArticlePhoto[];
+  children: ReactNode;
+}) {
   const [index, select] = useState<number | null>(null);
   return (
-    <PhotoContext.Provider value={select}>
+    <PhotoContext.Provider value={{ photos, show: select }}>
       {children}
       {index !== null && (
         <Lightbox index={index} select={select} close={() => select(null)} />
@@ -154,11 +171,13 @@ export function Gallery({ children }: { children: ReactNode }) {
 export function Photo({
   number,
   compact = false,
+  fullCover = false,
 }: {
   number: number;
   compact?: boolean;
+  fullCover?: boolean;
 }) {
-  const show = useContext(PhotoContext);
+  const { photos, show } = useGallery();
   const photo = photos[number - 1];
   const cover = number === 1;
   return (
@@ -166,13 +185,13 @@ export function Photo({
       <button
         type="button"
         aria-label={`Xem ảnh lớn ${number}. ${photo.alt}`}
-        className={`relative group block w-full overflow-hidden bg-slate-100 cursor-zoom-in ${cover ? "aspect-[16/10]" : "rounded-2xl border border-slate-200 shadow-xs"}`}
+        className={`relative group block w-full overflow-hidden bg-slate-100 cursor-zoom-in ${cover ? (fullCover ? "" : "aspect-[16/10]") : "rounded-2xl border border-slate-200 shadow-xs"}`}
         onClick={() => show(number - 1)}
       >
         <Image
           src={photo.src}
           alt={photo.alt}
-          width={1920}
+          width={photo.width}
           height={photo.height}
           preload={cover}
           sizes={
@@ -180,7 +199,7 @@ export function Photo({
               ? "(max-width: 639px) 100vw, 376px"
               : "(max-width: 896px) 100vw, 832px"
           }
-          className={`w-full transition-transform duration-300 motion-safe:group-hover:scale-102 ${cover ? "h-full object-cover object-[center_68%]" : "h-auto"}`}
+          className={`w-full transition-transform duration-300 motion-safe:group-hover:scale-102 ${cover && !fullCover ? "h-full object-cover object-[center_68%]" : "h-auto"}`}
         />
         {cover ? (
           <span className="absolute bottom-2 left-2 sm:bottom-4 sm:left-4 inline-flex items-center gap-2 rounded-xl border border-white/20 bg-slate-950/80 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-sm sm:text-sm print:hidden">
@@ -210,78 +229,6 @@ export function Pair({ first }: { first: number }) {
     <div className="grid gap-4 sm:grid-cols-2">
       <Photo number={first} compact />
       <Photo number={first + 1} compact />
-    </div>
-  );
-}
-
-export function DocumentCard() {
-  const [visible, setVisible] = useState(false);
-  const title = "Công văn số 806-CV/TĐTN-CTĐTTN";
-  return (
-    <div className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-slate-200 bg-slate-50 p-4 sm:p-5 md:flex-row md:items-center">
-      <div className="flex items-start gap-3">
-        <div className="rounded-xl bg-red-800 p-3 text-white shadow-sm">
-          <FileText className="size-5" />
-        </div>
-        <div>
-          <p className="text-[11px] font-bold tracking-wider text-red-800 uppercase">
-            {title}
-          </p>
-          <p className="mt-1 text-sm font-bold text-slate-900">
-            Triển khai các nhiệm vụ trọng tâm kỷ niệm 80 năm Ngày Toàn quốc
-            kháng chiến
-          </p>
-          <p className="mt-1 text-xs text-slate-600">
-            Thành đoàn Quảng Ninh · 07/12/2026 · PDF, 3 trang
-          </p>
-        </div>
-      </div>
-      <div className="flex w-full shrink-0 gap-2 sm:w-auto print:hidden">
-        <button
-          type="button"
-          onClick={() => setVisible(true)}
-          className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-sky-700 px-3.5 py-2.5 text-xs font-semibold text-white hover:bg-sky-800 cursor-pointer sm:flex-initial"
-        >
-          <Eye className="size-4" /> Xem PDF
-        </button>
-        <a
-          href={pdf}
-          download
-          className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-100 sm:flex-initial"
-        >
-          <Download className="size-4 text-sky-700" /> Tải về
-        </a>
-      </div>
-      {visible && (
-        <Modal title={title} onDismiss={() => setVisible(false)}>
-          <div className="overflow-hidden rounded-2xl bg-slate-900">
-            <div className="flex items-center gap-3 px-4 py-3 text-xs sm:text-sm">
-              <p className="mr-auto font-semibold">{title}</p>
-              <a
-                href={pdf}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-sky-700 px-3 py-2 hover:bg-sky-600"
-              >
-                <ExternalLink className="size-4" /> Mở tab mới
-              </a>
-              <button
-                type="button"
-                aria-label="Đóng cửa sổ"
-                className="cursor-pointer p-1"
-                onClick={() => setVisible(false)}
-              >
-                <X className="size-5" />
-              </button>
-            </div>
-            <iframe
-              src={pdf}
-              title={title}
-              className="block h-[76dvh] w-full bg-white"
-            />
-          </div>
-        </Modal>
-      )}
     </div>
   );
 }

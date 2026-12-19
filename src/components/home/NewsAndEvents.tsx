@@ -15,8 +15,10 @@ import {
   X,
 } from "lucide-react";
 import { FEATURED_NEWS, RECENT_NEWS } from "@/data/mock-data";
+import { noiChuyen } from "@/data/noi-chuyen-22-12";
 
 export default function NewsAndEvents() {
+  const isTalkFeatured = FEATURED_NEWS.id === noiChuyen.id;
   const [isPdfModalOpen, setIsPdfModalOpen] = useState(false);
 
   // Keyboard navigation & body scroll lock for PDF modal
@@ -129,7 +131,7 @@ export default function NewsAndEvents() {
             <Link
               href={`/tin-tuc/${FEATURED_NEWS.slug}`}
               className={`block relative ${
-                FEATURED_NEWS.slug.startsWith("thu-cam-on") ? "aspect-[3/2]" : "aspect-[16/10]"
+                isTalkFeatured ? "aspect-video" : FEATURED_NEWS.slug.startsWith("thu-cam-on") ? "aspect-[3/2]" : "aspect-[16/10]"
               } w-full overflow-hidden bg-slate-100`}
             >
               <Image
@@ -145,7 +147,7 @@ export default function NewsAndEvents() {
                     : "object-center"
                 } group-hover:scale-105 transition-transform duration-500`}
               />
-              <div className="absolute top-3 left-3 flex items-center gap-2">
+              <div className={`absolute left-3 flex items-center gap-2 ${isTalkFeatured ? "bottom-3" : "top-3"}`}>
                 <span className="bg-sky-700/90 backdrop-blur-md text-white text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-sm">
                   {FEATURED_NEWS.category}
                 </span>
@@ -189,6 +191,7 @@ export default function NewsAndEvents() {
             {RECENT_NEWS.filter((item) => item.id !== FEATURED_NEWS.id).slice(0, 5).map((item) => {
               const isSvg = item.image.endsWith(".svg");
               const hasDetailPage =
+                item.id === noiChuyen.id ||
                 item.slug.startsWith("hanh-trinh-ve-dia-chi-do") ||
                 item.slug.startsWith("phoi-hop") ||
                 item.slug.startsWith("gap-mat") ||

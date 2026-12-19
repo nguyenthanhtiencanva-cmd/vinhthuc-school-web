@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { hanhTrinh } from "@/data/ve-dia-chi-do";
+import { noiChuyen } from "@/data/noi-chuyen-22-12";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://ththcsvinhthuc.edu.vn";
@@ -11,6 +12,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: now,
       changeFrequency: "daily",
       priority: 1.0,
+    },
+    {
+      url: `${baseUrl}/tin-tuc/${noiChuyen.slug}`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.95,
     },
     {
       url: `${baseUrl}/tin-tuc/${hanhTrinh.slug}`,

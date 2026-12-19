@@ -12,7 +12,8 @@ import {
 } from "lucide-react";
 import { RECENT_NEWS } from "@/data/mock-data";
 import { hanhTrinh } from "@/data/ve-dia-chi-do";
-import { DocumentCard, Gallery, Pair, Photo, ShareBar } from "./ArticleMedia";
+import { Gallery, Pair, Photo, ShareBar } from "@/components/news/ArticleMedia";
+import { DocumentCard } from "./DocumentCard";
 import { photos } from "./photos";
 
 const site = "https://ththcsvinhthuc.edu.vn";
@@ -97,7 +98,7 @@ export default function HanhTrinhVeDiaChiDoPage() {
           </span>
         </div>
 
-        <Gallery>
+        <Gallery photos={photos}>
           <article className="overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-sm">
             <Photo number={1} />
             <header className="border-b border-slate-100 p-6 sm:p-8 lg:p-10">

@@ -100,4 +100,4 @@ export const photos = [
     caption:
       "Học sinh Vĩnh Thực cùng các lực lượng địa phương trong hành trình “Về địa chỉ đỏ” trên quê hương xã đảo.",
   },
-];
+].map((photo) => ({ ...photo, width: 1920 }));

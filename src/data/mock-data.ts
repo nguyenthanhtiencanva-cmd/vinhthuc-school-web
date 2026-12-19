@@ -1,5 +1,6 @@
 import { NewsItem, EventItem, QuickCardItem, StatItem, ActivityItem } from "@/types";
 import { hanhTrinh } from "./ve-dia-chi-do";
+import { noiChuyen } from "./noi-chuyen-22-12";
 
 export const QUICK_CARDS: QuickCardItem[] = [
   {
@@ -45,11 +46,12 @@ export const QUICK_CARDS: QuickCardItem[] = [
 ];
 
 export const FEATURED_NEWS: NewsItem = {
-  ...hanhTrinh,
+  ...noiChuyen,
   featured: true,
 };
 
 export const RECENT_NEWS: NewsItem[] = [
+  noiChuyen,
   hanhTrinh,
   {
     id: "news-ve-sinh-moi-truong-bien-phong-2026",
